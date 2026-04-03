@@ -1,0 +1,1811 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Materi PAI — Ulangan</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --emerald: #1a6b4a;
+        --emerald-light: #2d9b6e;
+        --emerald-pale: #e8f5ef;
+        --gold: #c9962a;
+        --gold-light: #f0c842;
+        --gold-pale: #fdf6e3;
+        --ink: #1c1c1e;
+        --ink-soft: #3a3a3c;
+        --ink-muted: #6c6c70;
+        --paper: #fafaf8;
+        --cream: #f5f2eb;
+        --line: #e0ddd6;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.7;
+      }
+
+      /* ── HEADER ── */
+      header {
+        background: linear-gradient(
+          135deg,
+          var(--emerald) 0%,
+          #0f4a32 60%,
+          #0a3526 100%
+        );
+        padding: 56px 24px 48px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      header::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      }
+      .header-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #a8e6c8;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 6px 16px;
+        border-radius: 20px;
+        margin-bottom: 20px;
+      }
+      header h1 {
+        font-family: "Amiri", serif;
+        font-size: clamp(26px, 5vw, 42px);
+        color: #fff;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 12px;
+      }
+      header p {
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 14px;
+        font-weight: 400;
+      }
+      .arabic-deco {
+        font-family: "Amiri", serif;
+        font-size: 32px;
+        color: rgba(255, 255, 255, 0.15);
+        display: block;
+        margin-top: 20px;
+        letter-spacing: 6px;
+      }
+
+      /* ── NAV BAR (chapter list) ── */
+      .toc-bar {
+        background: #fff;
+        border-bottom: 2px solid var(--emerald-pale);
+        padding: 0 20px;
+        overflow-x: auto;
+        display: flex;
+        gap: 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+      }
+      .toc-bar a {
+        display: inline-block;
+        padding: 14px 16px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink-muted);
+        text-decoration: none;
+        white-space: nowrap;
+        border-bottom: 3px solid transparent;
+        transition: all 0.2s;
+      }
+      .toc-bar a:hover {
+        color: var(--emerald);
+        border-bottom-color: var(--emerald);
+      }
+
+      /* ── MAIN LAYOUT ── */
+      main {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 32px 20px 60px;
+      }
+
+      /* ── SECTION CARD ── */
+      .section-card {
+        background: #fff;
+        border-radius: 16px;
+        margin-bottom: 28px;
+        box-shadow:
+          0 1px 4px rgba(0, 0, 0, 0.06),
+          0 4px 20px rgba(0, 0, 0, 0.04);
+        overflow: hidden;
+        border: 1px solid var(--line);
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 20px 24px 18px;
+        border-bottom: 1px solid var(--line);
+        background: linear-gradient(90deg, var(--emerald-pale), #fff 60%);
+      }
+      .section-num {
+        width: 36px;
+        height: 36px;
+        background: var(--emerald);
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .section-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--emerald);
+        line-height: 1.3;
+      }
+      .section-body {
+        padding: 22px 24px;
+      }
+
+      /* ── TYPOGRAPHY INSIDE SECTIONS ── */
+      .section-body h3 {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--emerald);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin: 20px 0 8px;
+        padding-bottom: 4px;
+        border-bottom: 2px solid var(--emerald-pale);
+      }
+      .section-body h3:first-child {
+        margin-top: 0;
+      }
+      .section-body p {
+        font-size: 14.5px;
+        color: var(--ink-soft);
+        margin-bottom: 10px;
+      }
+      .section-body ul,
+      .section-body ol {
+        padding-left: 20px;
+        margin-bottom: 12px;
+      }
+      .section-body li {
+        font-size: 14.5px;
+        color: var(--ink-soft);
+        margin-bottom: 5px;
+      }
+      .section-body strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      /* ── QURAN BOX ── */
+      .quran-box {
+        background: linear-gradient(135deg, #0f4a32, #1a6b4a);
+        border-radius: 12px;
+        padding: 20px 22px;
+        margin: 16px 0;
+        text-align: right;
+        position: relative;
+        overflow: hidden;
+      }
+      .quran-box::before {
+        content: "﴾ آيَة ﴿";
+        position: absolute;
+        top: 8px;
+        left: 14px;
+        font-family: "Amiri", serif;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.3);
+        letter-spacing: 2px;
+      }
+      .quran-arabic {
+        font-family: "Amiri", serif;
+        font-size: 22px;
+        line-height: 1.9;
+        color: #fff;
+        direction: rtl;
+        margin-bottom: 14px;
+      }
+      .quran-trans {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.8);
+        font-style: italic;
+        text-align: left;
+        line-height: 1.6;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+        padding-top: 10px;
+      }
+      .quran-ref {
+        font-size: 11px;
+        color: var(--gold-light);
+        font-weight: 600;
+        text-align: left;
+        margin-top: 6px;
+        letter-spacing: 0.5px;
+      }
+
+      /* ── TABLE ── */
+      .tbl {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0;
+        font-size: 13.5px;
+      }
+      .tbl th {
+        background: var(--emerald);
+        color: #fff;
+        padding: 10px 14px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .tbl td {
+        padding: 9px 14px;
+        border-bottom: 1px solid var(--line);
+        color: var(--ink-soft);
+        vertical-align: top;
+      }
+      .tbl tr:last-child td {
+        border-bottom: none;
+      }
+      .tbl tr:nth-child(even) td {
+        background: var(--emerald-pale);
+      }
+
+      /* ── HIGHLIGHT BOX ── */
+      .highlight {
+        background: var(--gold-pale);
+        border-left: 4px solid var(--gold);
+        border-radius: 0 10px 10px 0;
+        padding: 14px 18px;
+        margin: 12px 0;
+      }
+      .highlight p {
+        color: var(--ink-soft);
+        font-size: 14px;
+        margin: 0;
+      }
+      .highlight strong {
+        color: var(--gold);
+      }
+
+      .info-box {
+        background: var(--emerald-pale);
+        border-left: 4px solid var(--emerald-light);
+        border-radius: 0 10px 10px 0;
+        padding: 14px 18px;
+        margin: 12px 0;
+      }
+      .info-box p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+
+      /* ── TAG CHIP ── */
+      .chip {
+        display: inline-block;
+        background: var(--emerald-pale);
+        color: var(--emerald);
+        border-radius: 20px;
+        padding: 3px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        margin: 3px 3px 3px 0;
+      }
+      .chip-gold {
+        background: var(--gold-pale);
+        color: #9a7020;
+      }
+
+      /* ── ASMAUL HUSNA GRID ── */
+      .asma-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .asma-item {
+        background: linear-gradient(135deg, var(--emerald-pale), #fff);
+        border: 1px solid #c4e6d5;
+        border-radius: 10px;
+        padding: 10px 12px;
+        text-align: center;
+      }
+      .asma-ar {
+        font-family: "Amiri", serif;
+        font-size: 18px;
+        color: var(--emerald);
+        display: block;
+        line-height: 1.4;
+        direction: rtl;
+      }
+      .asma-id {
+        font-size: 11px;
+        color: var(--ink-muted);
+        margin-top: 3px;
+      }
+
+      /* ── RANGKUMAN ── */
+      #rangkuman .section-header {
+        background: linear-gradient(90deg, #fdf6e3, #fff 60%);
+      }
+      #rangkuman .section-num {
+        background: var(--gold);
+      }
+      #rangkuman .section-title {
+        color: var(--gold);
+      }
+      .rangkuman-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 14px;
+        margin-top: 8px;
+      }
+      .rangkuman-item {
+        background: var(--cream);
+        border-radius: 12px;
+        padding: 16px;
+        border: 1px solid #e6e0d0;
+      }
+      .rangkuman-item h4 {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--emerald);
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .rangkuman-item ul {
+        list-style: none;
+        padding: 0;
+      }
+      .rangkuman-item li {
+        font-size: 13px;
+        color: var(--ink-soft);
+        padding: 3px 0;
+        padding-left: 14px;
+        position: relative;
+      }
+      .rangkuman-item li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: var(--emerald-light);
+        font-size: 11px;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        text-align: center;
+        padding: 28px 20px 40px;
+        color: var(--ink-muted);
+        font-size: 12px;
+        border-top: 1px solid var(--line);
+      }
+
+      @media (max-width: 480px) {
+        .section-body {
+          padding: 16px;
+        }
+        .tbl {
+          font-size: 12.5px;
+        }
+        .asma-grid {
+          grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+        }
+        .quran-arabic {
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-badge">Materi Pendidikan Agama Islam</div>
+      <h1>Ringkasan Materi PAI<br />Persiapan Ulangan</h1>
+      <p>15 Topik Lengkap · Disertai Ayat Al-Qur'an & Rangkuman</p>
+      <span class="arabic-deco">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</span>
+    </header>
+
+    <nav class="toc-bar">
+      <a href="#waris">Waris</a>
+      <a href="#hak-waris">Hak Waris L&P</a>
+      <a href="#sejarah">Sejarah Islam di Indonesia</a>
+      <a href="#talak">Talak</a>
+      <a href="#at-taubah">At-Taubah 119</a>
+      <a href="#andalusia">Penakluk Andalusia</a>
+      <a href="#luqman">Luqman 13</a>
+      <a href="#asmaul-husna">Asmaul Husna</a>
+      <a href="#zakat-uu">UU Zakat</a>
+      <a href="#raja">Sifat Raja'</a>
+      <a href="#ahzab">Al-Ahzab 70</a>
+      <a href="#akhlak-terpuji">Akhlak Terpuji</a>
+      <a href="#kerja-keras">Kerja Keras</a>
+      <a href="#etos-kerja">Etos Kerja</a>
+      <a href="#kurban">Hewan Kurban</a>
+      <a href="#rangkuman">📋 Rangkuman</a>
+    </nav>
+
+    <main>
+      <!-- 1. WARIS -->
+      <section class="section-card" id="waris">
+        <div class="section-header">
+          <div class="section-num">1</div>
+          <div class="section-title">Bab Waris — Bagian Harta Waris</div>
+        </div>
+        <div class="section-body">
+          <h3>Pengertian</h3>
+          <p>
+            <strong>Ilmu Waris (Faraidh/Mawaris)</strong> adalah ilmu yang
+            membahas pembagian harta peninggalan seseorang yang telah meninggal
+            dunia kepada ahli warisnya sesuai ketentuan syariat Islam.
+          </p>
+
+          <h3>Rukun & Syarat Waris</h3>
+          <ul>
+            <li>
+              <strong>Pewaris (Muwarits)</strong> — orang yang meninggal dan
+              meninggalkan harta.
+            </li>
+            <li>
+              <strong>Ahli Waris (Warits)</strong> — orang yang berhak menerima
+              harta warisan.
+            </li>
+            <li>
+              <strong>Harta Warisan (Mauruts)</strong> — harta yang
+              ditinggalkan.
+            </li>
+          </ul>
+          <div class="info-box">
+            <p>
+              <strong>Syarat:</strong> Pewaris telah meninggal, ahli waris masih
+              hidup saat pewaris meninggal, tidak ada penghalang warisan
+              (seperti pembunuhan).
+            </p>
+          </div>
+
+          <h3>Bagian-Bagian Ahli Waris</h3>
+          <table class="tbl">
+            <tr>
+              <th>Ahli Waris</th>
+              <th>Bagian</th>
+              <th>Keterangan</th>
+            </tr>
+            <tr>
+              <td>Anak laki-laki</td>
+              <td>Ashabah (sisa)</td>
+              <td>2× bagian anak perempuan</td>
+            </tr>
+            <tr>
+              <td>Anak perempuan (tunggal)</td>
+              <td>½ (setengah)</td>
+              <td>Jika sendirian</td>
+            </tr>
+            <tr>
+              <td>Anak perempuan (2+)</td>
+              <td>⅔ (dua pertiga)</td>
+              <td>Dibagi rata</td>
+            </tr>
+            <tr>
+              <td>Suami (ada anak)</td>
+              <td>¼ (seperempat)</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Suami (tidak ada anak)</td>
+              <td>½ (setengah)</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Istri (ada anak)</td>
+              <td>⅛ (seperdelapan)</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Istri (tidak ada anak)</td>
+              <td>¼ (seperempat)</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Ibu (ada anak)</td>
+              <td>⅙ (seperenam)</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Ibu (tidak ada anak)</td>
+              <td>⅓ (sepertiga)</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Ayah (ada anak)</td>
+              <td>⅙ + ashabah</td>
+              <td>—</td>
+            </tr>
+          </table>
+
+          <h3>Penghalang Waris (Hajb & Hirman)</h3>
+          <ul>
+            <li>Membunuh pewaris</li>
+            <li>Murtad (keluar dari Islam)</li>
+            <li>Budak (hamba sahaya)</li>
+            <li>Perbedaan agama antara pewaris dan ahli waris</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 2. PERBEDAAN HAK WARIS L & P -->
+      <section class="section-card" id="hak-waris">
+        <div class="section-header">
+          <div class="section-num">2</div>
+          <div class="section-title">
+            Perbedaan Laki-laki & Perempuan dalam Hak Waris
+          </div>
+        </div>
+        <div class="section-body">
+          <h3>Aspek Perbedaan</h3>
+          <p>
+            Perbedaan ditinjau dari
+            <strong>aspek tanggung jawab finansial</strong> dalam Islam:
+          </p>
+          <table class="tbl">
+            <tr>
+              <th>Aspek</th>
+              <th>Laki-laki</th>
+              <th>Perempuan</th>
+            </tr>
+            <tr>
+              <td>Bagian waris</td>
+              <td>2 bagian (ashabah)</td>
+              <td>1 bagian</td>
+            </tr>
+            <tr>
+              <td>Nafkah keluarga</td>
+              <td>Wajib menanggung</td>
+              <td>Tidak wajib</td>
+            </tr>
+            <tr>
+              <td>Mahar pernikahan</td>
+              <td>Wajib membayar</td>
+              <td>Menerima mahar</td>
+            </tr>
+            <tr>
+              <td>Biaya hidup anak</td>
+              <td>Wajib</td>
+              <td>Tidak wajib</td>
+            </tr>
+          </table>
+          <div class="highlight">
+            <p>
+              <strong>Prinsip:</strong> Dalam Islam, laki-laki mendapat bagian
+              2× perempuan karena laki-laki menanggung nafkah istri, anak-anak,
+              dan keluarga. Secara total, harta perempuan justru lebih
+              terlindungi karena tidak wajib dipakai untuk nafkah.
+            </p>
+          </div>
+          <h3>Landasan Al-Qur'an</h3>
+          <div class="quran-box">
+            <div class="quran-arabic">
+              يُوصِيكُمُ اللَّهُ فِي أَوْلَادِكُمْ ۖ لِلذَّكَرِ مِثْلُ حَظِّ
+              الْأُنثَيَيْنِ
+            </div>
+            <div class="quran-trans">
+              Allah mensyariatkan (mewajibkan) kepadamu tentang (pembagian
+              warisan untuk) anak-anakmu, yaitu bagian seorang anak laki-laki
+              sama dengan bagian dua orang anak perempuan.
+            </div>
+            <div class="quran-ref">QS. An-Nisa' [4] : 11</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SEJARAH ISLAM DI INDONESIA -->
+      <section class="section-card" id="sejarah">
+        <div class="section-header">
+          <div class="section-num">3</div>
+          <div class="section-title">Sejarah Islam Masuk ke Indonesia</div>
+        </div>
+        <div class="section-body">
+          <h3>Teori Masuknya Islam ke Indonesia</h3>
+          <table class="tbl">
+            <tr>
+              <th>Teori</th>
+              <th>Asal</th>
+              <th>Pembawa</th>
+              <th>Waktu</th>
+            </tr>
+            <tr>
+              <td><strong>Teori Gujarat</strong></td>
+              <td>Gujarat, India</td>
+              <td>Pedagang Muslim India</td>
+              <td>Abad 13 M</td>
+            </tr>
+            <tr>
+              <td><strong>Teori Mekkah</strong></td>
+              <td>Arab (Mekkah)</td>
+              <td>Pedagang Arab langsung</td>
+              <td>Abad 7 M</td>
+            </tr>
+            <tr>
+              <td><strong>Teori Persia</strong></td>
+              <td>Persia (Iran)</td>
+              <td>Pedagang Persia</td>
+              <td>Abad 13 M</td>
+            </tr>
+            <tr>
+              <td><strong>Teori Cina</strong></td>
+              <td>Tiongkok</td>
+              <td>Pedagang Muslim Tionghoa</td>
+              <td>Abad 9–10 M</td>
+            </tr>
+          </table>
+
+          <h3>Daerah Pertama yang Dimasuki Islam</h3>
+          <ul>
+            <li>
+              <strong>Aceh (Samudra Pasai)</strong> — Kerajaan Islam pertama di
+              Indonesia, berdiri sekitar 1267 M. Terletak di Aceh Utara.
+              Rajanya: Sultan Malik Al-Saleh.
+            </li>
+            <li>
+              <strong>Sumatera Utara & Pesisir Sumatera</strong> — Jalur
+              perdagangan utama selat Malaka.
+            </li>
+            <li>
+              <strong>Jawa (Demak)</strong> — Kesultanan Demak (1475 M),
+              kerajaan Islam pertama di Jawa. Didirikan Raden Patah. Disebarkan
+              oleh <strong>Wali Songo</strong>.
+            </li>
+          </ul>
+
+          <h3>Wali Songo (Penyebar Islam di Jawa)</h3>
+          <div
+            class="asma-grid"
+            style="grid-template-columns: repeat(auto-fill, minmax(160px, 1fr))"
+          >
+            <div class="asma-item">
+              <span class="asma-ar" style="font-size: 14px">Sunan Gresik</span>
+              <div class="asma-id">Maulana Malik Ibrahim</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar" style="font-size: 14px">Sunan Ampel</span>
+              <div class="asma-id">Raden Rahmat — Surabaya</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar" style="font-size: 14px">Sunan Bonang</span>
+              <div class="asma-id">Raden Makhdum — Tuban</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar" style="font-size: 14px">Sunan Drajat</span>
+              <div class="asma-id">Raden Syahid — Lamongan</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar" style="font-size: 14px">Sunan Giri</span>
+              <div class="asma-id">Raden Paku — Gresik</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar" style="font-size: 14px">Sunan Kudus</span>
+              <div class="asma-id">Ja'far Shadiq — Kudus</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar" style="font-size: 14px">Sunan Muria</span>
+              <div class="asma-id">Raden Umar Said</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar" style="font-size: 14px"
+                >Sunan Kalijaga</span
+              >
+              <div class="asma-id">Raden Said — Cirebon</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar" style="font-size: 14px"
+                >Sunan Gunung Jati</span
+              >
+              <div class="asma-id">Syarif Hidayatullah — Cirebon</div>
+            </div>
+          </div>
+
+          <h3>Cara Penyebaran Islam</h3>
+          <ul>
+            <li>Perdagangan</li>
+            <li>Pernikahan</li>
+            <li>Dakwah dan pendidikan (pesantren)</li>
+            <li>Kesenian (wayang, gamelan, tembang)</li>
+            <li>Tasawuf / sufisme</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 4. TALAK -->
+      <section class="section-card" id="talak">
+        <div class="section-header">
+          <div class="section-num">4</div>
+          <div class="section-title">Bab Talak: Raj'i, Ba'in, dan Khul'</div>
+        </div>
+        <div class="section-body">
+          <h3>Pengertian Talak</h3>
+          <p>
+            <strong>Talak</strong> adalah pemutusan ikatan pernikahan yang
+            dilakukan suami dengan mengucapkan kata cerai atau yang semakna,
+            sesuai syariat Islam.
+          </p>
+
+          <h3>Jenis-Jenis Talak</h3>
+          <table class="tbl">
+            <tr>
+              <th>Jenis</th>
+              <th>Definisi</th>
+              <th>Ciri Khas</th>
+            </tr>
+            <tr>
+              <td><strong>Talak Raj'i</strong></td>
+              <td>
+                Talak 1 atau 2 dimana suami boleh rujuk kembali tanpa akad nikah
+                baru selama masa iddah
+              </td>
+              <td>
+                Bisa rujuk dalam masa iddah (3× quru'); setelah iddah harus akad
+                nikah baru
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Talak Ba'in Sughra</strong></td>
+              <td>
+                Talak yang tidak bisa rujuk dalam masa iddah, tapi bisa nikah
+                kembali dengan akad baru
+              </td>
+              <td>
+                Meliputi: talak sebelum dukhul, talak 1-2 setelah habis iddah,
+                khul'
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Talak Ba'in Kubra</strong></td>
+              <td>
+                Talak 3 (tiga) — tidak bisa rujuk atau menikah lagi kecuali
+                setelah mantan istri menikah dengan orang lain dan bercerai
+              </td>
+              <td>Harus ada muhallil (nikah dengan pria lain secara sah)</td>
+            </tr>
+          </table>
+
+          <h3>Khul' (Cerai Gugat)</h3>
+          <p>
+            <strong>Khul'</strong> adalah perceraian yang terjadi atas
+            permintaan istri dengan mengembalikan mahar kepada suami. Hukumnya
+            boleh jika istri tidak dapat menegakkan hukum Allah dalam rumah
+            tangga.
+          </p>
+          <div class="highlight">
+            <p>
+              <strong>Perbedaan Kunci:</strong> Talak = inisiatif suami. Khul' =
+              inisiatif istri + tebus mahar. Fasakh = pembatalan nikah oleh
+              pengadilan/hakim.
+            </p>
+          </div>
+
+          <h3>Masa Iddah Setelah Talak</h3>
+          <table class="tbl">
+            <tr>
+              <th>Kondisi Istri</th>
+              <th>Masa Iddah</th>
+            </tr>
+            <tr>
+              <td>Haid (normal)</td>
+              <td>3× suci (quru')</td>
+            </tr>
+            <tr>
+              <td>Tidak haid / menopause</td>
+              <td>3 bulan</td>
+            </tr>
+            <tr>
+              <td>Sedang hamil</td>
+              <td>Sampai melahirkan</td>
+            </tr>
+            <tr>
+              <td>Ditinggal mati suami</td>
+              <td>4 bulan 10 hari</td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. AT-TAUBAH 119 -->
+      <section class="section-card" id="at-taubah">
+        <div class="section-header">
+          <div class="section-num">5</div>
+          <div class="section-title">QS. At-Taubah Ayat 119</div>
+        </div>
+        <div class="section-body">
+          <div class="quran-box">
+            <div class="quran-arabic">
+              يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَكُونُوا مَعَ
+              الصَّادِقِينَ
+            </div>
+            <div class="quran-trans">
+              Wahai orang-orang yang beriman! Bertakwalah kepada Allah, dan
+              bersamalah kamu dengan orang-orang yang benar (jujur).
+            </div>
+            <div class="quran-ref">QS. At-Taubah [9] : 119</div>
+          </div>
+          <h3>Kandungan & Pelajaran</h3>
+          <ul>
+            <li>
+              Perintah <strong>takwa</strong> kepada Allah dalam setiap keadaan.
+            </li>
+            <li>
+              Perintah untuk selalu bergaul/bersama
+              <strong>orang-orang yang jujur dan benar (Ash-Shidiqin)</strong>.
+            </li>
+            <li>
+              Lingkungan pergaulan sangat mempengaruhi karakter seseorang.
+            </li>
+            <li>
+              Kejujuran (shidiq) adalah sifat mulia yang harus diteladani.
+            </li>
+          </ul>
+          <div class="info-box">
+            <p>
+              Ayat ini turun berkaitan dengan tiga sahabat yang tidak ikut
+              Perang Tabuk (Ka'ab bin Malik, Mararah bin Rabi', Hilal bin
+              Umayyah) — mereka bertobat dengan jujur dan Allah mengampuni
+              mereka.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. PENAKLUK ANDALUSIA -->
+      <section class="section-card" id="andalusia">
+        <div class="section-header">
+          <div class="section-num">6</div>
+          <div class="section-title">Penakluk Andalusia (Spanyol)</div>
+        </div>
+        <div class="section-body">
+          <h3>Tokoh Utama Penaklukan Andalusia (711 M)</h3>
+          <table class="tbl">
+            <tr>
+              <th>Tokoh</th>
+              <th>Peran</th>
+            </tr>
+            <tr>
+              <td><strong>Thariq bin Ziyad</strong></td>
+              <td>
+                Panglima perang utama. Memimpin pasukan 7.000 tentara
+                menyeberangi selat (sekarang Selat Gibraltar / "Jabal Thariq")
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Musa bin Nushair</strong></td>
+              <td>
+                Gubernur Afrika Utara, atasan Thariq. Mengirim bala bantuan
+                18.000 tentara dan ikut menaklukkan Spanyol bagian utara
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Walid bin Abdul Malik</strong></td>
+              <td>
+                Khalifah Bani Umayyah yang memberi izin dan dukungan penaklukan
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Julian (Yulianus)</strong></td>
+              <td>
+                Gubernur Ceuta (Kristen), membantu memandu pasukan Islam
+                menyeberang
+              </td>
+            </tr>
+          </table>
+          <div class="highlight">
+            <p>
+              <strong>Khutbah Thariq bin Ziyad:</strong> Setelah menyeberang, ia
+              membakar kapal agar tentaranya tidak mundur, lalu berpidato:
+              <em
+                >"Musuh di depan kalian, laut di belakang kalian. Maju atau
+                mati!"</em
+              >
+            </p>
+          </div>
+          <h3>Kronologi Singkat</h3>
+          <ul>
+            <li>
+              <strong>711 M</strong> — Thariq menyeberang & mengalahkan Raja
+              Roderick di Pertempuran Guadalquivir.
+            </li>
+            <li>
+              <strong>712 M</strong> — Musa bin Nushair menyusul & menaklukkan
+              Sevilla, Merida.
+            </li>
+            <li>
+              <strong>716 M</strong> — Hampir seluruh Semenanjung Iberia di
+              bawah kekuasaan Islam.
+            </li>
+            <li>
+              Islam bertahan di Andalusia selama
+              <strong>±800 tahun</strong> (711 – 1492 M).
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 7. LUQMAN 13 -->
+      <section class="section-card" id="luqman">
+        <div class="section-header">
+          <div class="section-num">7</div>
+          <div class="section-title">QS. Luqman Ayat 13</div>
+        </div>
+        <div class="section-body">
+          <div class="quran-box">
+            <div class="quran-arabic">
+              وَإِذْ قَالَ لُقْمَانُ لِابْنِهِ وَهُوَ يَعِظُهُ يَابُنَيَّ لَا
+              تُشْرِكْ بِاللَّهِ ۖ إِنَّ الشِّرْكَ لَظُلْمٌ عَظِيمٌ
+            </div>
+            <div class="quran-trans">
+              Dan (ingatlah) ketika Luqman berkata kepada anaknya, di waktu ia
+              memberi pelajaran kepadanya: "Hai anakku, janganlah kamu
+              mempersekutukan Allah, sesungguhnya mempersekutukan (Allah) adalah
+              benar-benar kezaliman yang besar."
+            </div>
+            <div class="quran-ref">QS. Luqman [31] : 13</div>
+          </div>
+          <h3>Kandungan & Pelajaran</h3>
+          <ul>
+            <li>
+              <strong>Larangan syirik</strong> adalah nasihat pertama dan
+              terpenting Luqman kepada anaknya.
+            </li>
+            <li>
+              Syirik disebut sebagai
+              <strong>kezaliman yang besar (zulmun 'adzim)</strong>.
+            </li>
+            <li>
+              Tanggung jawab orang tua untuk mendidik aqidah anak sejak dini.
+            </li>
+            <li>Syirik = menyekutukan Allah dengan makhluk atau benda lain.</li>
+          </ul>
+          <div class="info-box">
+            <p>
+              <strong>Siapa Luqman?</strong> Luqman Al-Hakim adalah seorang
+              hamba yang diberi hikmah oleh Allah. Mayoritas ulama berpendapat
+              ia bukan nabi, tetapi seorang yang shaleh dan bijaksana.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. ASMAUL HUSNA -->
+      <section class="section-card" id="asmaul-husna">
+        <div class="section-header">
+          <div class="section-num">8</div>
+          <div class="section-title">
+            Asmaul Husna — Nama-nama Allah yang Indah
+          </div>
+        </div>
+        <div class="section-body">
+          <h3>Jumlah & Dasar Hukum</h3>
+          <p>
+            Asmaul Husna berjumlah <strong>99 nama</strong>, sebagaimana
+            disebutkan dalam hadits:
+          </p>
+          <div class="quran-box">
+            <div class="quran-arabic">
+              إِنَّ لِلَّهِ تِسْعَةً وَتِسْعِينَ اسْمًا مَنْ أَحْصَاهَا دَخَلَ
+              الْجَنَّةَ
+            </div>
+            <div class="quran-trans">
+              Sesungguhnya Allah memiliki 99 nama. Barangsiapa yang menghafalnya
+              (menghayatinya), maka ia akan masuk surga.
+            </div>
+            <div class="quran-ref">HR. Bukhari & Muslim</div>
+          </div>
+          <h3>25 Asmaul Husna Pilihan</h3>
+          <div class="asma-grid">
+            <div class="asma-item">
+              <span class="asma-ar">اللَّهُ</span>
+              <div class="asma-id">Allah — Yang Maha Ada</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">الرَّحْمَنُ</span>
+              <div class="asma-id">Ar-Rahman — Maha Pengasih</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">الرَّحِيمُ</span>
+              <div class="asma-id">Ar-Rahim — Maha Penyayang</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">الْمَلِكُ</span>
+              <div class="asma-id">Al-Malik — Maha Merajai</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">الْقُدُّوسُ</span>
+              <div class="asma-id">Al-Quddus — Maha Suci</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">السَّلَامُ</span>
+              <div class="asma-id">As-Salam — Maha Sejahtera</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">الْعَزِيزُ</span>
+              <div class="asma-id">Al-Aziz — Maha Perkasa</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">الْخَالِقُ</span>
+              <div class="asma-id">Al-Khaliq — Maha Pencipta</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">الرَّزَّاقُ</span>
+              <div class="asma-id">Ar-Razzaq — Maha Pemberi Rezeki</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">الْعَلِيمُ</span>
+              <div class="asma-id">Al-Alim — Maha Mengetahui</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">الْحَكِيمُ</span>
+              <div class="asma-id">Al-Hakim — Maha Bijaksana</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">السَّمِيعُ</span>
+              <div class="asma-id">As-Sami' — Maha Mendengar</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">الْبَصِيرُ</span>
+              <div class="asma-id">Al-Bashir — Maha Melihat</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">الْحَيُّ</span>
+              <div class="asma-id">Al-Hayy — Maha Hidup</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">الْقَيُّومُ</span>
+              <div class="asma-id">Al-Qayyum — Maha Mandiri</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">الْغَفُورُ</span>
+              <div class="asma-id">Al-Ghafur — Maha Pengampun</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">الشَّكُورُ</span>
+              <div class="asma-id">Asy-Syakur — Maha Mensyukuri</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">الْوَدُودُ</span>
+              <div class="asma-id">Al-Wadud — Maha Mencintai</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">الْقَوِيُّ</span>
+              <div class="asma-id">Al-Qawi — Maha Kuat</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">الْمُؤْمِنُ</span>
+              <div class="asma-id">Al-Mu'min — Maha Memberi Keamanan</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">الْأَوَّلُ</span>
+              <div class="asma-id">Al-Awwal — Yang Pertama</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">الْآخِرُ</span>
+              <div class="asma-id">Al-Akhir — Yang Terakhir</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">الظَّاهِرُ</span>
+              <div class="asma-id">Azh-Zhahir — Yang Nyata</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">الْبَاطِنُ</span>
+              <div class="asma-id">Al-Bathin — Yang Tersembunyi</div>
+            </div>
+            <div class="asma-item">
+              <span class="asma-ar">الصَّبُورُ</span>
+              <div class="asma-id">Ash-Shabur — Maha Sabar</div>
+            </div>
+          </div>
+          <div class="info-box">
+            <p>
+              Total Asmaul Husna = <strong>99 nama</strong>. Keutamaan:
+              menghafal, memahami, dan mengamalkan nilai-nilainya dalam
+              kehidupan sehari-hari.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. UU ZAKAT -->
+      <section class="section-card" id="zakat-uu">
+        <div class="section-header">
+          <div class="section-num">9</div>
+          <div class="section-title">
+            Undang-Undang tentang Zakat di Indonesia
+          </div>
+        </div>
+        <div class="section-body">
+          <h3>Regulasi Utama</h3>
+          <table class="tbl">
+            <tr>
+              <th>Regulasi</th>
+              <th>Isi Pokok</th>
+            </tr>
+            <tr>
+              <td><strong>UU No. 23 Tahun 2011</strong></td>
+              <td>
+                Pengelolaan Zakat. Menggantikan UU No. 38 Tahun 1999. Mengatur
+                pengelolaan zakat secara nasional.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>PP No. 14 Tahun 2014</strong></td>
+              <td>
+                Peraturan Pelaksanaan UU No. 23/2011 tentang Pengelolaan Zakat
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Inpres No. 3 Tahun 2014</strong></td>
+              <td>Optimalisasi Pengumpulan Zakat di K/L dan BUMN</td>
+            </tr>
+          </table>
+
+          <h3>Poin Penting UU No. 23 Tahun 2011</h3>
+          <ul>
+            <li>
+              Membentuk
+              <strong>BAZNAS (Badan Amil Zakat Nasional)</strong> sebagai
+              lembaga pengelola zakat resmi negara.
+            </li>
+            <li>
+              LAZ (Lembaga Amil Zakat) swasta harus mendapat izin dari
+              pemerintah.
+            </li>
+            <li>
+              Zakat yang dibayarkan dapat mengurangi penghasilan kena pajak
+              (pajak penghasilan).
+            </li>
+            <li>
+              8 Golongan penerima zakat (mustahiq): fakir, miskin, amil, mualaf,
+              riqab, gharim, fi sabilillah, ibnu sabil.
+            </li>
+          </ul>
+
+          <h3>Nisab & Kadar Zakat Mal</h3>
+          <table class="tbl">
+            <tr>
+              <th>Jenis Zakat</th>
+              <th>Nisab</th>
+              <th>Kadar</th>
+            </tr>
+            <tr>
+              <td>Zakat Penghasilan (Profesi)</td>
+              <td>Setara 85 gram emas/tahun</td>
+              <td>2,5%</td>
+            </tr>
+            <tr>
+              <td>Zakat Pertanian</td>
+              <td>653 kg gabah</td>
+              <td>5% (irigasi) / 10% (hujan)</td>
+            </tr>
+            <tr>
+              <td>Zakat Emas/Perak</td>
+              <td>85 gram emas / 595 gram perak</td>
+              <td>2,5%</td>
+            </tr>
+            <tr>
+              <td>Zakat Fitrah</td>
+              <td>—</td>
+              <td>2,5 kg / 3,5 liter beras</td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- 10. SIFAT RAJA' -->
+      <section class="section-card" id="raja">
+        <div class="section-header">
+          <div class="section-num">10</div>
+          <div class="section-title">Sifat Raja' (Harap)</div>
+        </div>
+        <div class="section-body">
+          <h3>Definisi</h3>
+          <p>
+            <strong>Raja'</strong> (رَجَاء) secara bahasa berarti harap atau
+            pengharapan. Secara istilah, raja' adalah
+            <strong>mengharapkan rahmat, ampunan, dan ridha Allah SWT</strong>
+            dengan dibarengi usaha dan amal shaleh.
+          </p>
+
+          <h3>Perbedaan Raja' dengan Tamanni</h3>
+          <table class="tbl">
+            <tr>
+              <th>Raja'</th>
+              <th>Tamanni (angan-angan kosong)</th>
+            </tr>
+            <tr>
+              <td>Harap disertai usaha dan amal</td>
+              <td>Harap tanpa usaha, hanya berangan</td>
+            </tr>
+            <tr>
+              <td>Mendorong semangat beribadah</td>
+              <td>Membuat malas dan pasif</td>
+            </tr>
+            <tr>
+              <td>Terpuji (mahmudah)</td>
+              <td>Tercela (madzmumah)</td>
+            </tr>
+          </table>
+
+          <h3>Tanda-Tanda Sifat Raja'</h3>
+          <ul>
+            <li>Rajin beribadah dan beramal shaleh</li>
+            <li>Tidak putus asa dari rahmat Allah</li>
+            <li>Terus berdoa dan berusaha</li>
+            <li>Optimis terhadap ampunan Allah meski banyak dosa</li>
+          </ul>
+
+          <div class="quran-box">
+            <div class="quran-arabic">
+              قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا
+              تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ
+            </div>
+            <div class="quran-trans">
+              Katakanlah: "Wahai hamba-hamba-Ku yang melampaui batas terhadap
+              diri mereka sendiri! Janganlah kamu berputus asa dari rahmat
+              Allah."
+            </div>
+            <div class="quran-ref">QS. Az-Zumar [39] : 53</div>
+          </div>
+
+          <h3>Hubungan Raja' dengan Khauf</h3>
+          <div class="highlight">
+            <p>
+              Dalam Islam, <strong>raja' (harap)</strong> dan
+              <strong>khauf (takut)</strong> harus seimbang. Harap tanpa takut =
+              sombong (ghurur). Takut tanpa harap = putus asa (qunut). Keduanya
+              adalah sayap iman yang membawa seseorang kepada Allah.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. AL-AHZAB 70 -->
+      <section class="section-card" id="ahzab">
+        <div class="section-header">
+          <div class="section-num">11</div>
+          <div class="section-title">QS. Al-Ahzab Ayat 70</div>
+        </div>
+        <div class="section-body">
+          <div class="quran-box">
+            <div class="quran-arabic">
+              يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَقُولُوا قَوْلًا
+              سَدِيدًا
+            </div>
+            <div class="quran-trans">
+              Wahai orang-orang yang beriman! Bertakwalah kamu kepada Allah dan
+              ucapkanlah perkataan yang benar (tepat dan tegas).
+            </div>
+            <div class="quran-ref">QS. Al-Ahzab [33] : 70</div>
+          </div>
+          <h3>Kandungan & Pelajaran</h3>
+          <ul>
+            <li>
+              Perintah <strong>takwa</strong> kepada Allah dalam setiap aspek
+              kehidupan.
+            </li>
+            <li>
+              Perintah untuk selalu berkata <strong>qaulan sadida</strong> —
+              perkataan yang benar, tepat, dan tidak menyimpang.
+            </li>
+            <li>
+              Lidah/ucapan harus dijaga agar tidak menyakiti, menipu, atau
+              memfitnah.
+            </li>
+            <li>
+              Ayat 71 menyambung: orang yang taat akan diperbaiki amalnya dan
+              diampuni dosanya.
+            </li>
+          </ul>
+          <h3>Makna Qaulan Sadida</h3>
+          <div
+            class="asma-grid"
+            style="
+              grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+              gap: 10px;
+              margin-top: 10px;
+            "
+          >
+            <div class="asma-item">
+              <span
+                class="asma-ar"
+                style="
+                  font-size: 13px;
+                  direction: ltr;
+                  font-family: inherit;
+                  font-weight: 600;
+                  color: var(--emerald);
+                "
+                >Benar & Jujur</span
+              >
+              <div class="asma-id">Tidak berbohong dalam ucapan</div>
+            </div>
+            <div class="asma-item">
+              <span
+                class="asma-ar"
+                style="
+                  font-size: 13px;
+                  direction: ltr;
+                  font-family: inherit;
+                  font-weight: 600;
+                  color: var(--emerald);
+                "
+                >Tepat & Efektif</span
+              >
+              <div class="asma-id">Tidak berlebihan / tidak kurang</div>
+            </div>
+            <div class="asma-item">
+              <span
+                class="asma-ar"
+                style="
+                  font-size: 13px;
+                  direction: ltr;
+                  font-family: inherit;
+                  font-weight: 600;
+                  color: var(--emerald);
+                "
+                >Santun & Bijak</span
+              >
+              <div class="asma-id">Tidak menyakiti perasaan orang</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. AKHLAK TERPUJI -->
+      <section class="section-card" id="akhlak-terpuji">
+        <div class="section-header">
+          <div class="section-num">12</div>
+          <div class="section-title">Akhlak Terpuji — Disebut Apa?</div>
+        </div>
+        <div class="section-body">
+          <h3>Istilah</h3>
+          <p>
+            Orang yang melakukan akhlak terpuji dan menjauhi larangannya
+            disebut:
+          </p>
+          <div class="highlight">
+            <p>
+              ✦
+              <strong
+                >Berakhlak Mulia (Akhlakul Karimah / Akhlak Mahmudah)</strong
+              ><br />
+              ✦ <strong>Orang Shaleh / Insan Kamil</strong> (manusia sempurna
+              yang meneladani Rasulullah ﷺ)
+            </p>
+          </div>
+
+          <h3>Akhlak Terpuji (Akhlak Mahmudah) Utama</h3>
+          <table class="tbl">
+            <tr>
+              <th>Akhlak</th>
+              <th>Arti</th>
+            </tr>
+            <tr>
+              <td>Shidiq</td>
+              <td>Jujur dalam perkataan & perbuatan</td>
+            </tr>
+            <tr>
+              <td>Amanah</td>
+              <td>Dapat dipercaya, bertanggung jawab</td>
+            </tr>
+            <tr>
+              <td>Tawadhu'</td>
+              <td>Rendah hati, tidak sombong</td>
+            </tr>
+            <tr>
+              <td>Qana'ah</td>
+              <td>Merasa cukup, tidak rakus</td>
+            </tr>
+            <tr>
+              <td>Husnuzan</td>
+              <td>Berprasangka baik</td>
+            </tr>
+            <tr>
+              <td>Ikhlas</td>
+              <td>Tulus lillahi ta'ala</td>
+            </tr>
+            <tr>
+              <td>Sabar</td>
+              <td>Teguh menghadapi ujian</td>
+            </tr>
+            <tr>
+              <td>Syukur</td>
+              <td>Berterima kasih atas nikmat Allah</td>
+            </tr>
+          </table>
+          <div class="info-box">
+            <p>
+              Akhlak terpuji tercermin dalam keteladanan
+              <strong>Nabi Muhammad ﷺ</strong> — beliau bersabda:
+              <em
+                >"Sesungguhnya aku diutus untuk menyempurnakan akhlak yang
+                mulia."</em
+              >
+              (HR. Ahmad)
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13. KERJA KERAS MENURUT ISLAM -->
+      <section class="section-card" id="kerja-keras">
+        <div class="section-header">
+          <div class="section-num">13</div>
+          <div class="section-title">Kerja Keras Menurut Islam</div>
+        </div>
+        <div class="section-body">
+          <h3>Definisi</h3>
+          <p>
+            <strong>Kerja keras dalam Islam</strong> adalah berusaha dengan
+            sungguh-sungguh, tekun, dan pantang menyerah dalam menjalankan
+            aktivitas dunia, dengan niat ibadah kepada Allah SWT.
+          </p>
+
+          <h3>Landasan Al-Qur'an</h3>
+          <div class="quran-box">
+            <div class="quran-arabic">
+              وَأَن لَّيْسَ لِلْإِنسَانِ إِلَّا مَا سَعَىٰ
+            </div>
+            <div class="quran-trans">
+              Dan bahwa manusia hanya memperoleh apa yang telah diusahakannya.
+            </div>
+            <div class="quran-ref">QS. An-Najm [53] : 39</div>
+          </div>
+          <div class="quran-box">
+            <div class="quran-arabic">
+              فَإِذَا قُضِيَتِ الصَّلَاةُ فَانتَشِرُوا فِي الْأَرْضِ وَابْتَغُوا
+              مِن فَضْلِ اللَّهِ
+            </div>
+            <div class="quran-trans">
+              Apabila salat telah dilaksanakan, maka bertebaranlah kamu di bumi;
+              carilah karunia Allah.
+            </div>
+            <div class="quran-ref">QS. Al-Jumu'ah [62] : 10</div>
+          </div>
+
+          <h3>Nilai-nilai Kerja Keras dalam Islam</h3>
+          <ul>
+            <li>Niat yang ikhlas karena Allah (lillahita'ala)</li>
+            <li>Ikhtiar (usaha maksimal) sebelum tawakal</li>
+            <li>Tidak boleh meminta-minta selama mampu bekerja</li>
+            <li>Hasil kerja halal lebih baik dari sedekah yang haram</li>
+            <li>
+              Nabi Dawud a.s. dan Nabi Muhammad ﷺ adalah teladan kerja keras
+            </li>
+          </ul>
+          <div class="highlight">
+            <p>
+              <strong>Hadits:</strong> "Tidaklah seseorang makan makanan yang
+              lebih baik dari makanan hasil kerja tangannya sendiri." (HR.
+              Bukhari)
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14. ETOS KERJA -->
+      <section class="section-card" id="etos-kerja">
+        <div class="section-header">
+          <div class="section-num">14</div>
+          <div class="section-title">Etos Kerja dalam Islam</div>
+        </div>
+        <div class="section-body">
+          <h3>Definisi Etos Kerja</h3>
+          <p>
+            <strong>Etos kerja</strong> adalah sikap, pandangan, dan semangat
+            yang mendasari cara seseorang bekerja. Etos kerja Islami adalah
+            bekerja keras, cerdas, tuntas, dan ikhlas sesuai nilai-nilai Islam.
+          </p>
+
+          <h3>Ciri-Ciri Etos Kerja Muslim</h3>
+          <table class="tbl">
+            <tr>
+              <th>Ciri</th>
+              <th>Penjelasan</th>
+            </tr>
+            <tr>
+              <td><strong>Profesional</strong></td>
+              <td>Ahli di bidangnya, tidak sembarangan</td>
+            </tr>
+            <tr>
+              <td><strong>Amanah</strong></td>
+              <td>Jujur dan bertanggung jawab atas pekerjaan</td>
+            </tr>
+            <tr>
+              <td><strong>Rajin & Disiplin</strong></td>
+              <td>Tidak lalai dan tepat waktu</td>
+            </tr>
+            <tr>
+              <td><strong>Itqan</strong></td>
+              <td>Mengerjakan sesuatu dengan sempurna & teliti</td>
+            </tr>
+            <tr>
+              <td><strong>Tidak Malas</strong></td>
+              <td>Islam melarang pengangguran yang disengaja</td>
+            </tr>
+            <tr>
+              <td><strong>Kreatif & Inovatif</strong></td>
+              <td>Terus berkembang dan mencari cara terbaik</td>
+            </tr>
+          </table>
+
+          <h3>Perbedaan Etos Kerja vs Kerja Keras</h3>
+          <div class="highlight">
+            <p>
+              <strong>Kerja Keras</strong> = Aspek fisik/tindakan (effort, usaha
+              nyata). <br />
+              <strong>Etos Kerja</strong> = Aspek mental/sikap (motivasi, nilai,
+              pandangan) yang mendorong seseorang untuk bekerja keras.
+            </p>
+          </div>
+
+          <h3>Hadits tentang Etos Kerja</h3>
+          <div class="quran-box">
+            <div class="quran-arabic">
+              إِنَّ اللَّهَ يُحِبُّ إِذَا عَمِلَ أَحَدُكُمْ عَمَلًا أَنْ
+              يُتْقِنَهُ
+            </div>
+            <div class="quran-trans">
+              Sesungguhnya Allah mencintai jika salah seorang di antara kamu
+              mengerjakan suatu pekerjaan, maka ia mengerjakannya dengan
+              sempurna (itqan).
+            </div>
+            <div class="quran-ref">HR. Baihaqi</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15. HEWAN KURBAN -->
+      <section class="section-card" id="kurban">
+        <div class="section-header">
+          <div class="section-num">15</div>
+          <div class="section-title">Hewan-Hewan yang Bisa Dikurbankan</div>
+        </div>
+        <div class="section-body">
+          <h3>Jenis Hewan Kurban yang Sah</h3>
+          <p>
+            Hewan yang boleh dijadikan kurban disebut
+            <strong>an'am</strong> (binatang ternak), yaitu:
+          </p>
+          <table class="tbl">
+            <tr>
+              <th>Hewan</th>
+              <th>Usia Minimal</th>
+              <th>Untuk Berapa Orang</th>
+            </tr>
+            <tr>
+              <td><strong>Kambing / Domba</strong></td>
+              <td>1 tahun (kambing), 6 bulan (domba musinnah)</td>
+              <td>1 ekor = 1 orang</td>
+            </tr>
+            <tr>
+              <td><strong>Sapi / Kerbau</strong></td>
+              <td>2 tahun</td>
+              <td>1 ekor = 7 orang</td>
+            </tr>
+            <tr>
+              <td><strong>Unta</strong></td>
+              <td>5 tahun</td>
+              <td>1 ekor = 7 orang</td>
+            </tr>
+          </table>
+
+          <h3>Syarat Hewan Kurban</h3>
+          <ul>
+            <li>Hewan <strong>sehat</strong> dan tidak cacat</li>
+            <li>
+              Tidak <strong>kurus kering</strong> (tulang belulang terlihat)
+            </li>
+            <li>Tidak <strong>buta</strong> salah satu atau kedua matanya</li>
+            <li>Tidak <strong>pincang</strong> yang jelas terlihat</li>
+            <li>Tidak <strong>sakit</strong> yang nyata</li>
+            <li>
+              Tidak <strong>terpotong telinga</strong> atau ekornya (sebagian
+              besar)
+            </li>
+          </ul>
+
+          <h3>Waktu Penyembelihan</h3>
+          <div class="info-box">
+            <p>
+              Kurban disembelih setelah shalat Idul Adha (10 Dzulhijjah) hingga
+              hari tasyrik (11, 12, 13 Dzulhijjah). Total =
+              <strong>4 hari</strong>.
+            </p>
+          </div>
+
+          <h3>Hukum Kurban</h3>
+          <ul>
+            <li>
+              <strong>Sunnah muakkadah</strong> — sangat dianjurkan bagi yang
+              mampu.
+            </li>
+            <li>
+              Sebagian ulama (Hanafi) berpendapat <strong>wajib</strong> bagi
+              yang mampu.
+            </li>
+          </ul>
+
+          <div class="quran-box">
+            <div class="quran-arabic">فَصَلِّ لِرَبِّكَ وَانْحَرْ</div>
+            <div class="quran-trans">
+              Maka laksanakanlah shalat karena Tuhanmu, dan berkurbanlah
+              (sebagai ibadah dan mendekatkan diri kepada Allah).
+            </div>
+            <div class="quran-ref">QS. Al-Kautsar [108] : 2</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RANGKUMAN -->
+      <section class="section-card" id="rangkuman">
+        <div class="section-header">
+          <div
+            class="section-num"
+            style="background: var(--gold); font-size: 16px"
+          >
+            📋
+          </div>
+          <div
+            class="section-title"
+            style="color: var(--gold); font-size: 17px"
+          >
+            RANGKUMAN UNTUK BELAJAR ULANGAN
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="rangkuman-grid">
+            <div class="rangkuman-item">
+              <h4>⚖️ Waris & Hak Waris</h4>
+              <ul>
+                <li>Faraidh = ilmu pembagian warisan Islam</li>
+                <li>Anak perempuan tunggal = ½ harta</li>
+                <li>Laki-laki dapat 2× karena wajib nafkah</li>
+                <li>Penghalang: membunuh, murtad, beda agama</li>
+                <li>Dasar: QS. An-Nisa' [4]:11</li>
+              </ul>
+            </div>
+
+            <div class="rangkuman-item">
+              <h4>🕌 Sejarah Islam Indonesia</h4>
+              <ul>
+                <li>4 teori: Gujarat, Mekkah, Persia, Cina</li>
+                <li>Kerajaan Islam pertama: Samudra Pasai (Aceh)</li>
+                <li>Kerajaan Islam pertama Jawa: Demak (1475 M)</li>
+                <li>Penyebar di Jawa: Wali Songo (9 orang)</li>
+              </ul>
+            </div>
+
+            <div class="rangkuman-item">
+              <h4>💍 Talak</h4>
+              <ul>
+                <li>Raj'i = talak 1-2, bisa rujuk masa iddah</li>
+                <li>Ba'in Sughra = harus akad nikah baru</li>
+                <li>Ba'in Kubra = talak 3, harus ada muhallil</li>
+                <li>Khul' = cerai gugat oleh istri + tebus mahar</li>
+                <li>Iddah normal = 3× suci (quru')</li>
+              </ul>
+            </div>
+
+            <div class="rangkuman-item">
+              <h4>📖 Ayat Al-Qur'an</h4>
+              <ul>
+                <li>At-Taubah 119 → bergaul dengan orang jujur</li>
+                <li>Luqman 13 → larangan syirik (kezaliman besar)</li>
+                <li>Al-Ahzab 70 → berkata qaulan sadida (benar)</li>
+              </ul>
+            </div>
+
+            <div class="rangkuman-item">
+              <h4>🏰 Penakluk Andalusia</h4>
+              <ul>
+                <li>Thariq bin Ziyad — panglima utama, 711 M</li>
+                <li>Musa bin Nushair — gubernur & bala bantuan</li>
+                <li>Gibraltar = "Jabal Thariq" dari namanya</li>
+                <li>Islam di Spanyol ±800 tahun (711–1492 M)</li>
+              </ul>
+            </div>
+
+            <div class="rangkuman-item">
+              <h4>✨ Asmaul Husna</h4>
+              <ul>
+                <li>Jumlah: <strong>99 nama</strong> Allah</li>
+                <li>Dasar: HR. Bukhari & Muslim</li>
+                <li>Keutamaan: menghafal = masuk surga</li>
+                <li>Contoh: Ar-Rahman, Al-Alim, Al-Khaliq</li>
+              </ul>
+            </div>
+
+            <div class="rangkuman-item">
+              <h4>💰 Zakat & UU</h4>
+              <ul>
+                <li>UU No. 23 Tahun 2011 tentang Zakat</li>
+                <li>Lembaga resmi: BAZNAS</li>
+                <li>8 mustahiq (golongan penerima zakat)</li>
+                <li>Zakat penghasilan: 2,5% per tahun</li>
+              </ul>
+            </div>
+
+            <div class="rangkuman-item">
+              <h4>🌟 Sifat Raja'</h4>
+              <ul>
+                <li>Raja' = harap + usaha + amal shaleh</li>
+                <li>Beda dengan tamanni = angan kosong tanpa usaha</li>
+                <li>Pasangan raja' adalah khauf (takut kepada Allah)</li>
+                <li>Tidak boleh putus asa dari rahmat Allah</li>
+              </ul>
+            </div>
+
+            <div class="rangkuman-item">
+              <h4>😇 Akhlak Terpuji</h4>
+              <ul>
+                <li>Disebut: Akhlakul Karimah / Akhlak Mahmudah</li>
+                <li>Pelakunya disebut orang shaleh / insan kamil</li>
+                <li>Contoh: shidiq, amanah, tawadhu', ikhlas</li>
+                <li>Teladan terbaik: Nabi Muhammad ﷺ</li>
+              </ul>
+            </div>
+
+            <div class="rangkuman-item">
+              <h4>💪 Kerja Keras & Etos Kerja</h4>
+              <ul>
+                <li>Kerja keras = usaha fisik yang sungguh-sungguh</li>
+                <li>Etos kerja = sikap/mental mendorong kerja keras</li>
+                <li>Ciri etos kerja Islam: itqan, amanah, profesional</li>
+                <li>Dasar: An-Najm 39, hadits itqan (Baihaqi)</li>
+              </ul>
+            </div>
+
+            <div class="rangkuman-item">
+              <h4>🐄 Hewan Kurban</h4>
+              <ul>
+                <li>Jenis: kambing, sapi, kerbau, unta</li>
+                <li>Kambing 1 ekor = 1 orang</li>
+                <li>Sapi/unta 1 ekor = 7 orang</li>
+                <li>Waktu: 10–13 Dzulhijjah (4 hari)</li>
+                <li>Hukum: sunnah muakkadah</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>📚 Materi PAI — Semoga bermanfaat dan dimudahkan dalam ulangan</p>
+      <p style="margin-top: 6px; color: #aaa">بَارَكَ اللهُ فِيكَ</p>
+    </footer>
+  </body>
+</html>
